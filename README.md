@@ -2,7 +2,9 @@
 
 [![Mobile Recovery QA](https://github.com/EugeneM321/mobile-recovery-qa-portfolio/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/EugeneM321/mobile-recovery-qa-portfolio/actions/workflows/qa.yml)
 
-An independent QA case study for a synthetic mobile feed, informed by the risks I tested professionally on LifeTwig. A delayed response must never replace newer content on screen or in the cache. If a refresh fails, the app must retain usable data and offer a retry.
+*Independent, AI-assisted QA demonstration using synthetic data.*
+
+An independent QA case study for a synthetic mobile feed. A delayed response must never replace newer content on screen or in the cache. If a refresh fails, the app must retain usable data and offer a retry.
 
 **How it is verified:** The local HTTP harness holds and releases responses in a known order. Node.js host tests use a controlled clock and injected storage adapters for timeout and Retry, offline cache restoration, invalid payloads and request IDs, and storage failures. The historical Android emulator run provides separate evidence of visible behavior.
 
@@ -45,6 +47,11 @@ The emulator connects to `http://10.0.2.2:3000/feed`. See [native setup and diag
 
 ## Project boundaries
 
-My LifeTwig work included functional and non-functional testing on iOS and Android, physical devices and emulators, AWS Device Farm, location, network, interruption and security-related testing, API validation with Postman and Charles Proxy, and crash-log investigation using ADB and Xcode/Console. The fictional app and its permission, lifecycle, and cache rules are original to this portfolio.
 
 The app, API, fixtures, tests, logs, and evidence were created for this portfolio using synthetic data. The project excludes client source code, production endpoints, real user data, historical credentials, private logs, and proprietary assets.
+
+## Technical walkthrough
+
+**Trace an out-of-order refresh.** Start with the [failure investigation](docs/failure-investigation.md). Follow the held v1 response and the newer v2 response, then explain how the host tests check visible state and cache. CI runs host tests. The historical Android emulator run provides separate device evidence. Physical-device and iOS behavior remain unverified.
+
+[Back to the portfolio index](https://github.com/EugeneM321/qa-automation-portfolio)
